@@ -1,0 +1,12 @@
+<form method="POST">
+    {% csrf_token %}
+    <h2>Register Account</h2>
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="email" name="email" placeholder="Email (Will be Encrypted)" required>
+    <input type="text" name="contact" placeholder="Contact Info" required>
+    <input type="password" name="password" placeholder="Password (Will be Hashed)" required>
+    <button type="submit">Sign Up</button>
+</form>
+
+
+

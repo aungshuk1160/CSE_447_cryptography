@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Register | SecureSite{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="h4 mb-3">Create account</h2>
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input name="username" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Contact (optional)</label>
+              <input name="contact" class="form-control" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" name="password" class="form-control" required />
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Register</button>
+          </form>
+          <div class="text-muted small mt-3">
+            Note: Username/email/contact are encrypted in DB; password is hashed by Django.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

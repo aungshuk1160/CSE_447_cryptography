@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Login | SecureSite{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="h4 mb-3">Log in</h2>
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input class="form-control" name="username" placeholder="Your username" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input class="form-control" name="password" type="password" placeholder="••••••••" required />
+            </div>
+            <button class="btn btn-dark w-100" type="submit">Login</button>
+          </form>
+          <div class="text-center mt-3">
+            <small>New here? <a href="{% url 'register' %}">Create an account</a></small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

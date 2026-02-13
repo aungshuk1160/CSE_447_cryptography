@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Home | CryptoBlog{% endblock %}
+
+{% block content %}
+  <div class="p-5 bg-light rounded-3 border">
+    <h1 class="display-6">CSE447 CryptoBlog (RSA + ECC, encrypted-at-rest)</h1>
+    <p class="lead mb-0">
+      User data and posts are stored <strong>encrypted</strong> in SQLite using <strong>scratch RSA and scratch ECC</strong>,
+      and decrypted only when displayed.
+    </p>
+  </div>
+{% endblock %}

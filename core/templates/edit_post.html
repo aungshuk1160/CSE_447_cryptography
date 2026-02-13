@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Edit Post | CryptoBlog{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h1 class="h4 m-0">Edit post</h1>
+      <a class="btn btn-outline-secondary btn-sm" href="{% url 'dashboard' %}">Back</a>
+    </div>
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input name="title" class="form-control" value="{{ title }}" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Body</label>
+            <textarea name="body" class="form-control" rows="8" required>{{ body }}</textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Save changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

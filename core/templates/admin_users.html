@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Admin | Users{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h4 m-0">Users (RBAC: admin only)</h1>
+  <a class="btn btn-outline-secondary btn-sm" href="{% url 'dashboard' %}">Back</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Username (hashed)</th>
+            <th>Is staff</th>
+            <th>Is superuser</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td>{{ u.id }}</td>
+            <td><code>{{ u.username }}</code></td>
+            <td>{{ u.is_staff }}</td>
+            <td>{{ u.is_superuser }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

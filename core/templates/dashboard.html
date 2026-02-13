@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | CryptoBlog{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="h5 mb-3">Profile (decrypted in UI)</h2>
+        <dl class="row mb-0">
+          <dt class="col-sm-4">Username</dt>
+          <dd class="col-sm-8">{{ username }}</dd>
+          <dt class="col-sm-4">Email</dt>
+          <dd class="col-sm-8">{{ email }}</dd>
+          <dt class="col-sm-4">Contact</dt>
+          <dd class="col-sm-8">{{ contact|default:"-" }}</dd>
+        </dl>
+        <hr />
+        <a class="btn btn-primary btn-sm" href="{% url 'create_post' %}">Create post</a>
+        {% if request.user.is_staff or request.user.is_superuser %}
+          <a class="btn btn-outline-secondary btn-sm" href="{% url 'admin_users' %}">Admin: users</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="alert alert-secondary mt-3">
+      <div class="small">
+        <strong>Storage:</strong> profile + posts are encrypted at rest (RSA-&gt;ECC) and protected with HMAC.
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h2 class="h5 m-0">Your posts</h2>
+          <a class="btn btn-outline-primary btn-sm" href="{% url 'create_post' %}">New</a>
+        </div>
+        {% if posts %}
+          <div class="list-group">
+            {% for p in posts %}
+              <div class="list-group-item">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <div class="fw-semibold">{{ p.title }}</div>
+                    <div class="text-muted small">{{ p.created_at }}</div>
+                  </div>
+                  <a class="btn btn-sm btn-outline-secondary" href="{% url 'edit_post' p.id %}">Edit</a>
+                </div>
+                <div class="mt-2">{{ p.body }}</div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-muted mb-0">No posts yet. Create your first one.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
